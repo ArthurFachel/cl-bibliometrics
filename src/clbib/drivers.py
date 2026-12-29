@@ -8,10 +8,14 @@ Two questions, answered on PEFT/LLM-tagged works (F2 tag, held-out F1 0.84):
              2018-2023) and during it (2024-2026)? Shares are compared with
              the rest of the focused corpus in the same years, so a ratio
              above 1 means a group is over-represented in PEFT/LLM work.
+             Only works with an abstract, because a title alone misses many
+             PEFT/LLM works and would put them in "other".
   influence  Whose PEFT/LLM works does the field build on? In-corpus
              citations: a focused work citing a PEFT/LLM work that is also in
              the corpus. Preprint and published versions are merged through
-             the dedup clusters before counting.
+             the dedup clusters before counting. Works without an abstract in
+             OpenAlex count too, tagged by title: dropping them would hide
+             highly cited papers such as DualPrompt.
 
 Influence is computed separately for works first seen in 2018-2023 and in
 2024-2025 (2026 works are too young to be cited), and reported three ways,
@@ -56,20 +60,24 @@ N_BOOT = 1000
 COHORTS = {"2018-2023": (2018, EARLY_END), "2024-2025": (EARLY_END + 1, 2025)}
 
 
+def prepare(raw: pl.DataFrame, tags: pl.DataFrame, auth: pl.DataFrame) -> pl.DataFrame:
+    """One row per work with its tag, countries, company flag and cohort.
+    Works without an abstract are kept; `has_abstract` marks them."""
+    return (raw.select("id", "first_year", "title", "doi", "cited_by_count")
+            .join(tags, on="id")
+            .join(per_work(auth), left_on="id", right_on="work_id", how="left")
+            .with_columns(pl.col("has_country").fill_null(False), pl.col("has_company").fill_null(False),
+                          pl.col("countries").fill_null([]),
+                          pl.when(pl.col("first_year") <= EARLY_END).then(pl.lit("early"))
+                          .otherwise(pl.lit("wave")).alias("cohort")))
+
+
 def load() -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
-    """Focused works with an abstract (the PEFT/LLM tag needs one), their
-    affiliations, and the in-corpus citation edges."""
+    """Focused works, their affiliations, and the in-corpus citation edges."""
     raw = pl.read_parquet(C.PROCESSED / "works.parquet")
     tags = pl.read_parquet(C.PROCESSED / "subareas.parquet").select("id", "peft_llm", "has_abstract")
     auth = pl.read_parquet(C.PROCESSED / "authorships.parquet")
-    works = (raw.filter(focused() & pl.col("first_year").is_between(*YEARS))
-             .select("id", "first_year", "title", "doi", "cited_by_count")
-             .join(tags, on="id").filter(pl.col("has_abstract"))
-             .join(per_work(auth), left_on="id", right_on="work_id", how="left")
-             .with_columns(pl.col("has_country").fill_null(False), pl.col("has_company").fill_null(False),
-                           pl.col("countries").fill_null([]),
-                           pl.when(pl.col("first_year") <= EARLY_END).then(pl.lit("early"))
-                           .otherwise(pl.lit("wave")).alias("cohort")))
+    works = prepare(raw.filter(focused() & pl.col("first_year").is_between(*YEARS)), tags, auth)
     edges = citation_edges(raw, pl.read_parquet(C.PROCESSED / "references.parquet"), works)
     return works, auth, edges
 
@@ -96,7 +104,7 @@ def member(group: str) -> pl.Expr:
 
 
 def adopters(works: pl.DataFrame) -> pl.DataFrame:
-    k = works.filter(pl.col("has_country"))
+    k = works.filter(pl.col("has_country") & pl.col("has_abstract"))
     rows = []
     for coh in ["early", "wave"]:
         d = k.filter(pl.col("cohort") == coh)
@@ -139,7 +147,7 @@ def share(d: pl.DataFrame, g: str, col: str) -> float:
 def influence(p: pl.DataFrame) -> pl.DataFrame:
     """Output vs citation share per group, separately for each cited cohort.
     Works first seen in 2026 are left out: they have had almost no time to be
-    cited (22 in-corpus citations in total)."""
+    cited (43 in-corpus citations in total)."""
     rows = []
     for cohort, (a, b) in COHORTS.items():
         k = p.filter(pl.col("has_country") & pl.col("first_year").is_between(a, b))
@@ -184,7 +192,7 @@ def top_cited(p: pl.DataFrame, auth: pl.DataFrame, n: int = 30) -> pl.DataFrame:
             .join(inst, left_on="id", right_on="work_id", how="left", maintain_order="left")
             .with_columns(pl.col("countries").list.sort().list.join(" ").alias("countries"))
             .select("first_year", "title", "cites", "from_peft_llm", "cited_by_count", "countries",
-                    "has_company", "institutions", "doi", "id"))
+                    "has_company", "has_abstract", "institutions", "doi", "id"))
 
 
 def figure(infl: pl.DataFrame, cy: pl.DataFrame) -> None:
