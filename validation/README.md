@@ -117,7 +117,7 @@ Outputs: `results/validation_{llm,deepseek,sonnet}_{dev,test}.csv` and `results/
 
 ## Countries (F3) and benchmarks (F4)
 
-Same three-labeller setup, with Claude Opus 5.5 in place of the original Claude sessions. Each labeller sees only the text it needs and never the value being checked. Results and method are in the main README.
+Same three-labeller setup, with Claude Opus 5.5 in place of the original Claude sessions. Each labeller sees only the text it needs and never the value being checked. Results and method are in [`docs/methods.md`](../docs/methods.md).
 
 | check | sample | label files | guide |
 |---|---|---|---|
