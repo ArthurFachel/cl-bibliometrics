@@ -15,7 +15,7 @@
 - **The field grew 2.8x in three years**, from 756 new papers in 2022 to 2,112 in 2025.
 - **LLMs and pre-trained models took over the growth.** They appear in 2.5% of 2019 papers and 39% of 2026 papers.
 - **China overtook the US in 2022** and now has an author on 53% of papers (2023-2026), against 18% for the US.
-- **US and company labs wrote the early work others built on.** US papers were 35% of the 2018-2023 LLM/PEFT work but got 60% of its citations inside the field (95% CI 36-75%). For 2024-2025 papers, China gets 77%.
+- **US and company labs wrote the early work others built on.** US papers were 35% of the 2018-2023 LLM/PEFT work but got 66% of its citations inside the field (95% CI 39-80%). For 2024-2025 papers, China gets 77%.
 - **Benchmarks lag behind.** Only 14% of the 2026 papers that name or cite a benchmark use a language one. That is a lower bound, because the detector misses most of them.
 
 Snapshot of 2026-10-19, so 2026 is a partial year. Details, tables and confidence intervals: [`docs/methods.md`](docs/methods.md).
@@ -110,7 +110,7 @@ validation/       samples, label files and labelling guide
 - The country check covers only works with a non-arXiv DOI and Crossref affiliations, and only 30 works without an OpenAlex country.
 - The repository rule is source-based. It can't catch low-quality work posted on arXiv, and it drops a legitimate paper that only exists on Zenodo.
 - 2026 is a partial year.
-- The citation analysis (F5) only covers works with an abstract in OpenAlex. That leaves out some influential papers, such as DualPrompt (ECCV 2022), because OpenAlex has no abstract for most of the Springer papers in the corpus.
+- 17% of the focused works since 2018 have no abstract in OpenAlex. Yearly tag shares leave them out; the citation analysis tags them by title alone, which finds about half of the PEFT/LLM works.
 
 ## Cite
 

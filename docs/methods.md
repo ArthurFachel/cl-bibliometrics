@@ -4,7 +4,7 @@ Everything behind the numbers in the [README](../README.md): how the corpus was 
 
 ## Findings (snapshot 2026-10-19)
 
-- **US industry started the shift; China scaled it and now leads it.** Among PEFT/LLM works first seen in 2018-2023, US works got 60% of the field's in-corpus citations with 35% of the output, and works with a company author got 58% with 32%. Two papers carry much of that: Google's L2P and CODA-Prompt (Georgia Tech, IBM, Rice), both about prompting pre-trained vision transformers. Among 2024-2025 works, China writes 59% and gets 77% of the citations. Of the citations made to PEFT/LLM work in 2023, 67% went to US works; in 2026, 35%. See [Who drove the shift](#who-drove-the-shift-to-llms).
+- **US industry started the shift; China scaled it and now leads it.** Among PEFT/LLM works first seen in 2018-2023, US works got 66% of the field's in-corpus citations with 35% of the output, and works with a company author got 65% with 32%. Three papers carry much of that: Google's L2P and DualPrompt, and CODA-Prompt (Georgia Tech, IBM, Rice), all about prompting pre-trained vision transformers. Among 2024-2025 works, China writes 61% and gets 77% of the citations. Of the citations made to PEFT/LLM work in 2023, 71% went to US works; in 2026, 37%. See [Who drove the shift](#who-drove-the-shift-to-llms).
 - **The field grew about 2.8x in three years.** Works where continual learning is the topic went from 756 first appearing in 2022 to 2,112 in 2025, and 2026 had already passed that (2,133) by October 19.
 - **LLMs took over the growth.** The share of those works that use LLMs, foundation models or parameter-efficient tuning rose from 2.5% in 2019 to 29% in 2025 and 39% in 2026. Replay and regularization held steady at about 30% each. The PEFT/LLM tag scores F1 0.84 on a held-out sample.
 - **China now writes half of it.** Among works with a known affiliation, China's share rose from 19% (2015-2019) to 53% (2023-2026), and the US share fell from 40% to 18%. OpenAlex's China attribution agrees with publisher affiliations in 99% of checked works. Industry co-authorship fell from 24% of works in 2019 to 8% in 2026, but PEFT/LLM works are 1.7x more likely than the rest to have a company author.
@@ -198,28 +198,32 @@ Full table: [`results/nlp_validation_round2.csv`](../results/nlp_validation_roun
 
 [`src/clbib/drivers.py`](../src/clbib/drivers.py) looks at the works carrying the PEFT/LLM tag (held-out F1 0.84) and asks two things: who wrote them, and whose work the field built on. Influence is measured with in-corpus citations: a focused work citing a PEFT/LLM work that is also in the corpus. Preprint and published versions are merged through the dedup clusters first. Shares use whole counting over works with a known country, and "company" means at least one company-affiliated author.
 
+Of the 9,117 focused works since 2018, 1,526 (17%) have no abstract in OpenAlex, mostly Springer and Elsevier papers. They count in the citation analysis, tagged by title alone. A title finds 51% of the PEFT/LLM works that title plus abstract finds, so some are still missed. The comparison of who wrote PEFT/LLM work with who wrote the rest uses only works with an abstract, because those misses would land in "the rest".
+
 ![Drivers](../figures/drivers.png)
 
-**Who wrote it.** Before the wave (first year 2018-2023, 191 PEFT/LLM works with a known country), China and the US wrote about the same share (38% and 35%), each slightly above its share of other CL work. The clear over-representation was industry: 32% of early PEFT/LLM works had a company author, against 17.5% of other works (1.8x). The institutions with the most early PEFT/LLM works are Tsinghua (12), the Chinese Academy of Sciences (11), Peking University (10), Amazon (8) and Huawei (7) ([`results/drivers_early_institutions.csv`](../results/drivers_early_institutions.csv)).
+**Who wrote it.** Before the wave (first year 2018-2023, 191 PEFT/LLM works with an abstract and a known country), China and the US wrote about the same share (38% and 35%), each slightly above its share of other CL work. The clear over-representation was industry: 32% of early PEFT/LLM works had a company author, against 17.5% of other works (1.8x). The institutions with the most early PEFT/LLM works are Tsinghua (13), the Chinese Academy of Sciences (11), Peking University (10), Amazon (8) and Peng Cheng Laboratory (8) ([`results/drivers_early_institutions.csv`](../results/drivers_early_institutions.csv)).
 
-**Whose work got built on.** Citation shares are computed separately for each cohort, so old works aren't favoured over new ones. Works first seen in 2026 are left out: they have 22 in-corpus citations in total.
+**Whose work got built on.** Citation shares are computed separately for each cohort, so old works aren't favoured over new ones. Works first seen in 2026 are left out: they have 43 in-corpus citations in total.
 
 | cited works | group | share of works | share of citations (95% CI) | age-adjusted | without top 2 |
 |---|---|---|---|---|---|
-| 2018-2023 (1,732 citations) | US | 35% | 60% (36-75%) | 55% | 43% |
-| | company author | 32% | 58% (33-75%) | 54% | 40% |
-| | China | 38% | 25% (14-44%) | 30% | 36% |
-| 2024-2025 (834 citations) | China | 59% | 77% (66-85%) | 73% | 72% |
-| | US | 19% | 13% (7-22%) | 18% | 16% |
-| | company author | 17% | 18% (10-27%) | 18% | 21% |
+| 2018-2023 (2,809 citations) | US | 35% | 66% (39-80%) | 58% | 50% |
+| | company author | 32% | 65% (38-80%) | 57% | 49% |
+| | China | 39% | 22% (12-42%) | 29% | 33% |
+| 2024-2025 (1,602 citations) | China | 61% | 77% (67-85%) | 75% | 73% |
+| | US | 19% | 15% (9-24%) | 18% | 18% |
+| | company author | 17% | 15% (9-24%) | 15% | 18% |
 
-- The early cited base is US industry. L2P (Google, 2022, 353 in-corpus citations) and CODA-Prompt (Georgia Tech, IBM, Rice, 2023, 168) are the two most cited PEFT/LLM works in the corpus. Without them, US and company works still get more citations than their share of works (43% and 40%), so it isn't only two papers. Both are about prompts on pre-trained vision transformers, which fits the benchmark finding that the pre-trained era started on vision benchmarks.
-- The 2024-2025 cited base is Chinese, and that also holds without the top two. The most cited works are EASE (Nanjing University), MoE-Adapters (Dalian, Tsinghua, UESTC) and InfLoRA. Company authors are cited in line with their share of works: industry no longer leads.
-- By citing year, the share of citations to PEFT/LLM work going to US works peaked at 67% in 2023 and fell to 35% in 2026, while China's rose from 16% to 58% ([`results/drivers_citing_year.csv`](../results/drivers_citing_year.csv)).
+- The early cited base is US industry. L2P (Google, 2022, 520 in-corpus citations), DualPrompt (Google, 2022, 372) and CODA-Prompt (Georgia Tech, IBM, Rice, 2023, 276) are the three most cited PEFT/LLM works in the corpus. Without the top two, US and company works still get more citations than their share of works (50% and 49%), so it isn't only two papers. All three are about prompts on pre-trained vision transformers, which fits the benchmark finding that the pre-trained era started on vision benchmarks.
+- The 2024-2025 cited base is Chinese, and that also holds without the top two. The most cited works are *Revisiting Class-Incremental Learning with Pre-Trained Models* (Nanjing University, NTU Singapore), EASE (Nanjing University) and MoE-Adapters (Dalian, Tsinghua, UESTC). Company authors are cited in line with their share of works: industry no longer leads.
+- By citing year, the share of citations to PEFT/LLM work going to US works peaked at 71% in 2023 and fell to 37% in 2026, while China's rose from 16% to 56% ([`results/drivers_citing_year.csv`](../results/drivers_citing_year.csv)).
+
+**Corrected in v1.0.2.** Up to v1.0.1 this analysis dropped works without an abstract, which hid DualPrompt and 42% of the citations in the table above. The old figures were 60% (US) and 58% (company) for 2018-2023, and 77% (China) for 2024-2025. No finding changed direction.
 
 Most cited PEFT/LLM works with their institutions: [`results/drivers_top_cited.csv`](../results/drivers_top_cited.csv). Full tables: [`results/drivers_adopters.csv`](../results/drivers_adopters.csv), [`results/drivers_influence.csv`](../results/drivers_influence.csv).
 
-Limits of this measure: only citations between works in the corpus count, so influence from outside continual learning (the LLM papers themselves, LoRA, CLIP) isn't measured. Reference lists thin out after 2021, so recent citing years are a sample. The early cohort is small and the intervals are wide. Some top-cited works carry the PEFT/LLM tag only because they adapt a pre-trained model (e.g. *Continual Test-Time Domain Adaptation*), which is within the tag's definition but not LLM work.
+Limits of this measure: only citations between works in the corpus count, so influence from outside continual learning (the LLM papers themselves, LoRA, CLIP) isn't measured. Reference lists thin out after 2021, so recent citing years are a sample. The early cohort is small and the intervals are wide. Works without a known country are left out of the shares, including S-Prompts (104 in-corpus citations) and RanPAC (54). Some top-cited works carry the PEFT/LLM tag only because they adapt a pre-trained model (e.g. *Continual Test-Time Domain Adaptation*), which is within the tag's definition but not LLM work.
 
 ## Validation of the sub-area tags (F2)
 

@@ -1,6 +1,6 @@
 # Who moved continual learning to LLMs? A bibliometric study of OpenAlex
 
-Arthur Fachel, Data Science, PUCRS. Snapshot of 2026-10-19. Code, data and every table: https://github.com/ArthurFachel/cl-bibliometrics (release v1.0.1).
+Arthur Fachel, Data Science, PUCRS. Snapshot of 2026-10-19. Code, data and every table: https://github.com/ArthurFachel/cl-bibliometrics (release v1.0.2).
 
 ## Question
 
@@ -32,7 +32,7 @@ The field grew about 2.8x in three years: 756 focused works first appeared in 20
 
 Most of that growth went to LLMs and pre-trained models. Works tagged PEFT/LLM went from 2.5% of the field in 2019 to 29% in 2025 and 39% in 2026, while replay and regularization stayed at about 30% each. Over the same years China's share of works with a known affiliation rose from 19% (2015-2019) to 53% (2023-2026), and the US share fell from 40% to 18%.
 
-The shift started in US industry and was then scaled in China. Among PEFT/LLM works first seen in 2018-2023, US works received 60% of the in-corpus citations with 35% of the output, and works with a company author received 58% with 32%. Two papers carry much of that: Google's L2P and CODA-Prompt (Georgia Tech, IBM and Rice), both about prompting pre-trained vision transformers. Without them, US and company works still get more than their share. Among 2024-2025 works, China writes 59% and receives 77% of the citations. Of the citations made to PEFT/LLM work in 2023, 67% went to US works; in 2026, 35%.
+The shift started in US industry and was then scaled in China. Among PEFT/LLM works first seen in 2018-2023, US works received 66% of the in-corpus citations with 35% of the output, and works with a company author received 65% with 32%. Three papers carry much of that: Google's L2P and DualPrompt, and CODA-Prompt (Georgia Tech, IBM and Rice), all about prompting pre-trained vision transformers. Without the top two, US and company works still get more than their share. Among 2024-2025 works, China writes 61% and receives 77% of the citations. Of the citations made to PEFT/LLM work in 2023, 71% went to US works; in 2026, 37%.
 
 ![Who wrote PEFT/LLM work and whose work was built on](../figures/drivers.png)
 
@@ -42,7 +42,7 @@ Benchmarks followed with a lag. Among works that name or cite a benchmark, MNIST
 
 ## What to trust
 
-The growth, the PEFT/LLM share and the country shares are backed by held-out validation and by a sensitivity run that puts the repository-only works back in; none of them changes direction. The citation split counts only citations between works in the corpus, and the 2018-2023 cohort is small, so its intervals are wide (US share of citations 36-75%). The weakest number is the language-benchmark share. On the fresh sample, the extended detector finds about one in four language-benchmark papers (recall 0.25, precision 0.98). A looser heuristic reached recall 0.42 but precision 0.68, below the 0.85 bar I had set in advance, so I left it out. The 14% is a floor. Other limits: affiliations are missing for 10-39% of works per year, the labels come from LLMs and not people, and 2026 is a partial year.
+The growth, the PEFT/LLM share and the country shares are backed by held-out validation and by a sensitivity run that puts the repository-only works back in; none of them changes direction. The citation split counts only citations between works in the corpus, and the 2018-2023 cohort is small, so its intervals are wide (US share of citations 39-80%). The weakest number is the language-benchmark share. On the fresh sample, the extended detector finds about one in four language-benchmark papers (recall 0.25, precision 0.98). A looser heuristic reached recall 0.42 but precision 0.68, below the 0.85 bar I had set in advance, so I left it out. The 14% is a floor. Other limits: affiliations are missing for 10-39% of works per year, the labels come from LLMs and not people, and 2026 is a partial year.
 
 ## Reproduce
 
