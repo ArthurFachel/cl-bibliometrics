@@ -1,6 +1,6 @@
 # Continual Learning Bibliometrics
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23525601.svg)](https://doi.org/10.5281/zenodo.23525601)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23525601-blue)](https://doi.org/10.5281/zenodo.23525601)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Data: CC0](https://img.shields.io/badge/data-CC0-lightgrey)](https://openalex.org)
 
